@@ -3,7 +3,7 @@
 source "https://rubygems.org"
 
 gemspec path: ".."
-gem "lutaml-model", path: File.expand_path(ENV.fetch("LUTAML_MODEL_SOURCE"))
+gem "lutaml", "~> 0.12.0"
 gem "nokogiri"
 gem "oga"
 gem "ox"
