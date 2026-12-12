@@ -2,29 +2,15 @@
 
 require "omml"
 
-# omml declares ox and oga as runtime dependencies, and nokogiri arrives
-# transitively through lutaml-model -> canon, so all three are always
-# installed. lutaml-model's AdapterResolver auto-detects between them, so an
-# unpinned run only ever exercises whichever one it settles on. The three do
-# not agree -- Ox collapses whitespace where the other two preserve it -- so
-# any spec that parses or serialises XML is run against all three.
+# The XML adapters the spec matrix runs under. The gemspec carries no adapter
+# dependency: they arrive through lutaml, whose resolver also auto-detects one
+# for an unpinned run. nokogiri and ox disagree -- Ox collapses whitespace
+# where nokogiri preserves it -- so any spec that parses or serialises XML is
+# run against both. oga is gone: lutaml 0.12.5 no longer offers the adapter.
 #
 # Tag an example `skip_adapters: %i[ox]` to exempt it from one adapter; the
 # reason belongs in a comment above the example.
-#
-# The matrix only carries adapters the installed lutaml still resolves: lutaml
-# 0.12.5 dropped oga, and a refused adapter would otherwise raise at the
-# assignment in every example.
-def xml_adapter_supported?(adapter)
-  Lutaml::Model::Config.xml_adapter_type = adapter
-  true
-rescue ArgumentError
-  false
-end
-
-OMML_XML_ADAPTERS = %i[nokogiri ox oga].select { |adapter| xml_adapter_supported?(adapter) }.freeze
-
-Lutaml::Model::Config.xml_adapter_type = :nokogiri
+OMML_XML_ADAPTERS = %i[nokogiri ox].freeze
 
 def describe_per_adapter(name, subject: name, **metadata)
   OMML_XML_ADAPTERS.each do |adapter|
