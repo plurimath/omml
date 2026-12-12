@@ -11,7 +11,20 @@ require "omml"
 #
 # Tag an example `skip_adapters: %i[ox]` to exempt it from one adapter; the
 # reason belongs in a comment above the example.
-OMML_XML_ADAPTERS = %i[nokogiri ox oga].freeze
+#
+# The matrix only carries adapters the installed lutaml still resolves: lutaml
+# 0.12.5 dropped oga, and a refused adapter would otherwise raise at the
+# assignment in every example.
+def xml_adapter_supported?(adapter)
+  Lutaml::Model::Config.xml_adapter_type = adapter
+  true
+rescue ArgumentError
+  false
+end
+
+OMML_XML_ADAPTERS = %i[nokogiri ox oga].select { |adapter| xml_adapter_supported?(adapter) }.freeze
+
+Lutaml::Model::Config.xml_adapter_type = :nokogiri
 
 def describe_per_adapter(name, subject: name, **metadata)
   OMML_XML_ADAPTERS.each do |adapter|
