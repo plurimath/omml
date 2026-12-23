@@ -7,6 +7,7 @@ module Omml
 
   autoload :VERSION, "omml/version"
   autoload :Configuration, "omml/configuration"
+  autoload :Context, "omml/context"
   autoload :Errors, "omml/errors"
   autoload :Models, "omml/models"
   autoload :Namespace, "omml/namespace"

@@ -13,6 +13,7 @@ module Omml
           clear_cache(klass, type_context.id)
         end
 
+        Context.publish_snapshot!
         klass
       end
 
@@ -31,7 +32,7 @@ module Omml
       end
 
       def registered_models
-        @registered_models ||= {}
+        Context.current.state(self)[:registered_models] ||= {}
       end
 
       private
