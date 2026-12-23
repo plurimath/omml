@@ -30,7 +30,7 @@ module Omml
       private_class_method :defined_values
 
       def self.memoized_values
-        @memoized_values ||= yield
+        Omml::Context.current.fetch([:memoized_values, self]) { yield }
       end
       private_class_method :memoized_values
     end

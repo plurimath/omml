@@ -34,4 +34,28 @@ RSpec.describe "Ractor safety" do # rubocop:disable RSpec/DescribeClass
 
     expect(actual).to eq([expected.class.name, expected.to_xml])
   end
+
+  it "scopes Context.with and restores the previous context" do
+    other = Omml::Context.new
+    scoped = Omml::Context.with(other) { Omml::Context.current }
+
+    expect([scoped, Omml::Context.current])
+      .to eq([other, Omml::Context.default])
+  end
+
+  it "seeds a worker Context with the published registrations" do
+    actual = ractor_value(Ractor.new do
+      Omml::Context.current
+        .state(Omml::Configuration)[:registered_models].size
+    end)
+
+    expect(actual).to be > 0
+  end
+
+  it "keeps thread-local state to the Context's own scope" do
+    Omml.parse('<m:oMath xmlns:m="http://schemas.openxmlformats.org/' \
+               'officeDocument/2006/math"><m:r><m:t>a</m:t></m:r></m:oMath>')
+
+    expect(Thread.current.keys.grep(/omml/)).to be_empty
+  end
 end
