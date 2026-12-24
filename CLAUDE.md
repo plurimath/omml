@@ -61,7 +61,6 @@ Many OMML simple types are aliases for built-in Lutaml types (e.g., `STString` �
 - The round-trip spec expects exact XML structural fidelity: same elements, attributes, namespaces, text content, and child ordering.
 - `spec/omml/lutaml_default_register_spec.rb` — asserts every `Serializable` subclass under `Omml::Models` carries `:omml` as its default register (mirrors the Mml gem's coverage spec).
 - `spec/omml/cross_context_spec.rb` — proves embedded OMML parses correctly when a foreign-context parent references Omml types (the Uniword scenario).
-- `spec/omml/opal_boot_spec.rb` — verifies the Opal boot file stays in sync with autoload declarations.
 
 ## Key conventions
 
