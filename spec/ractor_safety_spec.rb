@@ -58,4 +58,17 @@ RSpec.describe "Ractor safety" do # rubocop:disable RSpec/DescribeClass
 
     expect(Thread.current.keys.grep(/omml/)).to be_empty
   end
+
+  it "shares the type-substitution declarations as read-only content" do
+    aliases = Omml::TypeSubstitutions::GROUPED_ALIASES
+    expect(Ractor.shareable?(aliases)).to be(true)
+
+    targets = ractor_value(Ractor.new do
+      names = []
+      Omml::TypeSubstitutions.each_alias { |_name, target| names << target.name }
+      names
+    end)
+
+    expect(targets).to include("Omml::Models::UnsignedInt")
+  end
 end
