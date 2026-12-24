@@ -7,8 +7,8 @@ git_source(:github) { |repo_name| "https://github.com/#{repo_name}" }
 
 gem "nokogiri"
 # Adapter gems for the per-adapter spec matrix (describe_per_adapter);
-# dev-only on purpose — consumers get the adapter stack via moxml/lutaml-model.
-gem "ox"
+# dev-only on purpose — consumers get the adapter stack via moxml/lutaml.
+gem "leptris"
 gem "pry"
 gem "rake", "~> 12.0"
 gem "rspec", "~> 3.0"

@@ -83,11 +83,7 @@ RSpec.shared_examples "wordprocessing-in-math elements" do
       end
     end
 
-    # moxml's Ox adapter parses with ::Ox.parse, which uses Ox's default skip
-    # mode and collapses whitespace runs, so xml:space is not honoured there.
-    # Present in every released moxml: in 0.1.26, which this gemspec resolves,
-    # and still in 0.5.30. Drop :skip_adapters once it is fixed upstream.
-    it "preserves xml:space attribute on delText", skip_adapters: %i[ox] do
+    it "preserves xml:space attribute on delText" do
       r = run_of(wrap('<w:delText xml:space="preserve">  spaced  </w:delText>'))
 
       expect(r.del_text.first.space).to eq("preserve")

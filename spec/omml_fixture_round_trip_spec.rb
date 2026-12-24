@@ -157,8 +157,16 @@ RSpec.shared_examples "OMML fixture round trip" do
 
   FIXTURE_PATHS.each do |fixture_path|
     relative_path = fixture_path.delete_prefix("#{__dir__}/")
+    # 187.omml uses the HTML entity &nbsp;, which is not defined in XML.
+    # nokogiri keeps it as literal text; leptris parses it as an entity
+    # reference node, so the original and serialized trees differ.
+    metadata = if relative_path == "fixtures/omml/187.omml"
+                 { skip_adapters: %i[leptris] }
+               else
+                 {}
+               end
 
-    it "round-trips #{relative_path}" do
+    it "round-trips #{relative_path}", **metadata do
       expect_fixture_to_round_trip(fixture_path)
     end
   end
