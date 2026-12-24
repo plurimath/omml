@@ -1,17 +1,13 @@
 # frozen_string_literal: true
 
-if RUBY_ENGINE != "opal"
-  require "json"
-  require "digest"
-end
+require "json"
+require "digest"
 
 module Omml
   # Only explicitly verified scalar declarations participate in this registry.
   module Portable
     REGISTRY_VERSION = 1
-    DIRECTORY = if RUBY_ENGINE != "opal"
-                  File.expand_path("../../model/portable", __dir__).freeze
-                end
+    DIRECTORY = File.expand_path("../../model/portable", __dir__).freeze
     ENUM_TYPES = %i[
       STAlignH STAlignV STBorder STBrClear
       STBrType STBreakBin STBreakBinSub STCalendarType
@@ -45,11 +41,6 @@ module Omml
     module_function
 
     def model_declarations(graph = "enum-subset-v1")
-      unless DIRECTORY
-        raise UnsupportedRuntime,
-              "load model declarations through the target runtime"
-      end
-
       entry = declaration_manifest.fetch("graphs").fetch(graph)
       bytes = File.binread(File.join(DIRECTORY, entry.fetch("file")))
       unless Digest::SHA256.hexdigest(bytes) == entry.fetch("sha256")
@@ -92,11 +83,7 @@ module Omml
     end
 
     def require_registry!
-      if RUBY_ENGINE == "opal"
-        raise UnsupportedRuntime, REQUIRED_RUNTIME
-      else
-        require "lutaml/model/lml"
-      end
+      require "lutaml/model/lml"
 
       raise UnsupportedRuntime, REQUIRED_RUNTIME unless registry_available?
     rescue LoadError => e
