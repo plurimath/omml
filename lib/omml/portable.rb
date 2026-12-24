@@ -1,17 +1,13 @@
 # frozen_string_literal: true
 
-if RUBY_ENGINE != "opal"
-  require "json"
-  require "digest"
-end
+require "json"
+require "digest"
 
 module Omml
   # Only explicitly verified scalar declarations participate in this registry.
   module Portable
     REGISTRY_VERSION = 1
-    DIRECTORY = if RUBY_ENGINE != "opal"
-                  File.expand_path("../../model/portable", __dir__).freeze
-                end
+    DIRECTORY = File.expand_path("../../model/portable", __dir__).freeze
     ENUM_TYPES = %i[
       STAlignH STAlignV STBorder STBrClear
       STBrType STBreakBin STBreakBinSub STCalendarType
@@ -92,11 +88,7 @@ module Omml
     end
 
     def require_registry!
-      if RUBY_ENGINE == "opal"
-        raise UnsupportedRuntime, REQUIRED_RUNTIME
-      else
-        require "lutaml/model/lml"
-      end
+      require "lutaml/model/lml"
 
       raise UnsupportedRuntime, REQUIRED_RUNTIME unless registry_available?
     rescue LoadError => e

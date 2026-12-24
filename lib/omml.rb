@@ -43,15 +43,13 @@ end
 # never has to register models or touch model class caches. Resolve each
 # model's deferred imports here too, so the shareable mapping snapshots
 # workers read are complete.
-unless RUBY_ENGINE == "opal"
-  Omml::Configuration.populate_context!
-  omml_context_id = Omml::Configuration.context_id
-  Omml::Configuration.registered_models.each_value do |klass|
-    next unless klass.is_a?(Class)
-    next unless klass.respond_to?(:attributes)
-    next unless klass.respond_to?(:publish_ractor_metadata!)
+Omml::Configuration.populate_context!
+omml_context_id = Omml::Configuration.context_id
+Omml::Configuration.registered_models.each_value do |klass|
+  next unless klass.is_a?(Class)
+  next unless klass.respond_to?(:attributes)
+  next unless klass.respond_to?(:publish_ractor_metadata!)
 
-    klass.attributes(omml_context_id)
-    klass.publish_ractor_metadata!
-  end
+  klass.attributes(omml_context_id)
+  klass.publish_ractor_metadata!
 end
