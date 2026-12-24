@@ -7,7 +7,7 @@
 
 Omml provides OMML (Office Math Markup Language) XML parsing and serialization
 for Ruby. It maps the full OMML element set into Ruby model classes using the
-https://github.com/lutaml/lutaml-model[lutaml-model] framework and is used by
+https://github.com/lutaml/lutaml[lutaml] framework and is used by
 https://github.com/plurimath/plurimath[Plurimath] for mathematical formula
 representation.
 
@@ -94,7 +94,7 @@ math.to_xml(prefix: 'm')
 
 `Omml.parse(xml_string)` delegates to `Parser.parse`, which:
 
-1. Configures the XML adapter (`:ox` on MRI, `:oga` on Opal)
+1. Resolves the XML adapter (moxml's runtime engine: nokogiri or leptris)
 2. Parses the XML string into a document
 3. Resolves the root class from the root element name (`OMath` or `OMathPara`)
 4. Calls `.of_xml` to deserialize into a Lutaml model tree
@@ -159,9 +159,8 @@ context rather than as separate model classes, via `Omml::TypeSubstitutions`.
 
 [source,ruby]
 ----
-# XML adapter (default: :ox, :oga on Opal)
-Omml.configure_adapter!
-Omml::Configuration.adapter = :oga
+# XML adapter (default: resolved by lutaml: nokogiri or leptris)
+Lutaml::Model::Config.xml_adapter_type = :nokogiri
 
 # Access the built-in context
 Omml::Configuration.context_id # => :omml

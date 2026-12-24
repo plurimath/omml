@@ -57,7 +57,7 @@ end
 
 ## Known limitation
 
-If `lutaml-model` 0.8.0 (currently pinned via Gemfile github override) doesn't
+If `lutaml` 0.8.0 (currently pinned via Gemfile github override) doesn't
 fully consult `lutaml_default_register` during parsing, this spec may fail
 with "Attribute 'acc' not found". That's an upstream bug; pin to 0.8.17 or
 file an issue upstream. Document the expected behavior in the spec comment.

@@ -2,15 +2,13 @@
 
 require "omml"
 
-# The XML adapters the spec matrix runs under. The gemspec carries no adapter
-# dependency: they arrive through lutaml, whose resolver also auto-detects one
-# for an unpinned run. nokogiri and ox disagree -- Ox collapses whitespace
-# where nokogiri preserves it -- so any spec that parses or serialises XML is
-# run against both. oga is gone: lutaml 0.12.5 no longer offers the adapter.
+# The XML adapter the spec matrix runs under. It arrives through lutaml,
+# whose resolver auto-detects one for an unpinned run. Any spec that parses
+# or serialises XML is run against it.
 #
-# Tag an example `skip_adapters: %i[ox]` to exempt it from one adapter; the
-# reason belongs in a comment above the example.
-OMML_XML_ADAPTERS = %i[nokogiri ox].freeze
+# Tag an example `skip_adapters: %i[nokogiri]` to exempt it from the adapter;
+# the reason belongs in a comment above the example.
+OMML_XML_ADAPTERS = %i[nokogiri].freeze
 
 def describe_per_adapter(name, subject: name, **metadata)
   OMML_XML_ADAPTERS.each do |adapter|

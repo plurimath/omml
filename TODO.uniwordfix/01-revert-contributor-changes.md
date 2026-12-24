@@ -12,7 +12,7 @@ Two unstaged edits on `feat/opal-boot-and-workflow` need to go:
 - The namespace change breaks 86 of 306 round-trip specs. Real-world OMML
   documents mix prefixed and unqualified locals (`<br/>` inside `<m:r>`).
   Forcing `:qualified` emits `<m:br/>` and breaks fidelity.
-- The runtime hook is imperative mutation that bypasses lutaml-model's
+- The runtime hook is imperative mutation that bypasses lutaml's
   intended inheritance pattern. It hardcodes `:omml` instead of using
   `context_id`. Replaced declaratively in step 02.
 
