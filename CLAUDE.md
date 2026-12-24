@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-`omml` is a Ruby gem that parses and serializes OMML (Office Math Markup Language), the XML format used by Microsoft Word for mathematical equations. It is part of the [Plurimath](https://github.com/plurimath) ecosystem. Models are defined using `lutaml-model` (declarative XML serialization) with `ox` as the XML backend.
+`omml` is a Ruby gem that parses and serializes OMML (Office Math Markup Language), the XML format used by Microsoft Word for mathematical equations. It is part of the [Plurimath](https://github.com/plurimath) ecosystem. Models are defined using `lutaml` (declarative XML serialization) over `moxml`.
 
 ## Commands
 
@@ -68,6 +68,6 @@ Many OMML simple types are aliases for built-in Lutaml types (e.g., `STString` �
 - New complex types or groups inherit `Omml::Models::Base`; new enum-like simple types inherit `EnumString` or `Token`. No `register_model` call is needed — `inherited` handles it.
 - All internal library loading uses Ruby `autoload`, never `require_relative`
 - No `instance_variable_set` / `instance_variable_get` / `send(:private_method)` / `respond_to?` — use public APIs and structural type checks (`is_a?`, `<`, `include?`)
-- The XML adapter is resolved by lutaml-model's AdapterResolver (lazy auto-detection)
+- The XML adapter is resolved by lutaml's AdapterResolver (lazy auto-detection)
 - Models use `ordered` and `sequence` blocks for XML mapping to preserve element order
 - `render_empty: true` is used on elements that must be emitted even when empty

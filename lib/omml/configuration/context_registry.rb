@@ -47,7 +47,7 @@ module Omml
       # in the chain — the consumer becomes self-sufficient for OMML types.
       #
       # The default fallback is `[:default]` so consumer-defined types
-      # still resolve through lutaml-model's built-in type set when not
+      # still resolve through lutaml's built-in type set when not
       # shadowed by an Omml registration.
       #
       # @example Uniword boot

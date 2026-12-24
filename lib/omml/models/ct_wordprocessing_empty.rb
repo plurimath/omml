@@ -9,7 +9,7 @@ module Omml
     # to the wordprocessing `CT_Empty`, not the math one.
     #
     # The container class (`EGWordRunInnerContent`) already declares the
-    # wordprocessing namespace, but lutaml-model matches elements by the
+    # wordprocessing namespace, but lutaml matches elements by the
     # TYPE's namespace during parsing. Without this parallel type,
     # math-namespaced CTEmpty won't match `<w:cr/>` and the element is
     # silently dropped.
