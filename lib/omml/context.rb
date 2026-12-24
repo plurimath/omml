@@ -89,11 +89,7 @@ module Omml
 
     # A frozen, shareable copy of the per-owner state for workers.
     def snapshot
-      copy = @lock.synchronize do
-        @states.to_h do |owner, values|
-          [owner, values.to_h { |key, value| [key, value.is_a?(Hash) ? value.dup : value] }]
-        end
-      end
+      copy = @lock.synchronize { copy_state(@states) }
       Context.share(copy)
     end
 
@@ -101,9 +97,21 @@ module Omml
     # so the worker can still add registrations of its own).
     def load_snapshot(snapshot)
       @lock.synchronize do
-        @states = snapshot.to_h do |owner, values|
-          [owner, values.to_h { |key, value| [key, value.is_a?(Hash) ? value.dup : value] }]
-        end
+        @states = copy_state(snapshot)
+      end
+    end
+
+    private
+
+    def copy_state(state)
+      state.to_h do |owner, values|
+        [owner, copy_values(values)]
+      end
+    end
+
+    def copy_values(values)
+      values.to_h do |key, value|
+        [key, value.is_a?(Hash) ? value.dup : value]
       end
     end
   end

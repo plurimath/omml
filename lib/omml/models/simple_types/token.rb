@@ -29,8 +29,8 @@ module Omml
       end
       private_class_method :defined_values
 
-      def self.memoized_values
-        Omml::Context.current.fetch([:memoized_values, self]) { yield }
+      def self.memoized_values(&block)
+        Omml::Context.current.fetch([:memoized_values, self], &block)
       end
       private_class_method :memoized_values
     end
