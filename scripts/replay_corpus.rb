@@ -40,6 +40,7 @@ module OmmlReplayCorpus
   REPOSITORY = "https://github.com/plurimath/plurimath-testsuite"
   LANGUAGE = "omml"
   BOUNDARY = "model-roundtrip"
+  REVISION_ID = /\A(.*)-r(\d+)\.model-roundtrip\z/
   RUN_OPTIONS = %i[language generation report].freeze
   OPTIONS = [
     [:testsuite, "--testsuite PATH"], [:pin, "--pin FILE"],
@@ -212,13 +213,34 @@ module OmmlReplayCorpus
   end
 
   # Every model-roundtrip row of the generation, with its payload path.
+  # Append-only supersession: a row whose id has an -rN revision sibling is
+  # kept for history and superseded by the sibling of the highest ordinal;
+  # only that sibling runs.
   def roundtrip_rows(payloads)
-    payloads.flat_map do |rel, bytes|
+    rows = payloads.flat_map do |rel, bytes|
       doc = YAML.safe_load(bytes, aliases: false)
       next [] unless doc["boundary"] == BOUNDARY
 
       doc.fetch("cases").map { |row| [rel, row] }
     end
+    unsuperseded(rows)
+  end
+
+  def unsuperseded(rows)
+    current = superseding_ids(rows)
+    keep = rows.map { |_, row| current.fetch(base_id(row["id"]), row["id"]) }
+    rows.select { |_, row| keep.include?(row["id"]) }
+  end
+
+  # The highest revision of every revised base id, keyed by the base id.
+  def superseding_ids(rows)
+    matches = rows.filter_map { |_, row| row["id"].match(REVISION_ID) }
+    matches.group_by { |match| match[1] }
+      .transform_values { |list| list.max_by { |match| match[2].to_i }[0] }
+  end
+
+  def base_id(id)
+    id.sub(/(?:-r\d+)?\.model-roundtrip\z/, "")
   end
 
   def decode(row, where)

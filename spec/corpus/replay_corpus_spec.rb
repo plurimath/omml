@@ -121,9 +121,9 @@ RSpec.describe "scripts/replay_corpus.rb" do # rubocop:disable RSpec/DescribeCla
   end
 
   describe "the committed pin" do
-    it "names omml generation 2 at an exact testsuite commit" do
+    it "names omml generation 3 at an exact testsuite commit" do
       expect(corpus.load_pin(pin_file)).to have_attributes(
-        language: "omml", generation: 2, commit: match(/\A\h{40}\z/),
+        language: "omml", generation: 3, commit: match(/\A\h{40}\z/),
         digest: match(/\Asha256:\h{64}\z/)
       )
     end
