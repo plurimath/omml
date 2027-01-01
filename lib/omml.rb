@@ -10,6 +10,7 @@ module Omml
   autoload :Context, "omml/context"
   autoload :Errors, "omml/errors"
   autoload :Models, "omml/models"
+  autoload :Native, "omml/native"
   autoload :Namespace, "omml/namespace"
   autoload :Parser, "omml/parser"
   autoload :Portable, "omml/portable"

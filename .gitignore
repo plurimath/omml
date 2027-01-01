@@ -1,3 +1,13 @@
 .rspec_status
 Gemfile.lock
 TODO.bugs/
+/pkg/
+/tmp/
+/*.gem
+
+# Native extension build output (rake compile / cargo)
+/target/
+/ext/omml_native/target/
+/lib/omml/omml_native*.so
+/lib/omml/omml_native*.bundle
+/lib/omml/omml_native*.dll

@@ -26,7 +26,22 @@ def describe_per_adapter(name, subject: name, **metadata)
   end
 end
 
+module NativeHelpers
+  # Native-tier examples run wherever the magnus extension loads. With
+  # OMML_REQUIRE_NATIVE=1 (set in CI) a missing extension fails instead
+  # of skipping.
+  def require_native!
+    return if Omml::Native.available?
+
+    unavailable = "the Omml native extension is unavailable"
+    raise unavailable if ENV["OMML_REQUIRE_NATIVE"] == "1"
+
+    skip "#{unavailable} on #{RUBY_PLATFORM}"
+  end
+end
+
 RSpec.configure do |config|
+  config.include NativeHelpers
   # Baseline for specs that do not vary by adapter, matching mml and
   # plurimath. Without it those specs inherit whichever adapter the previous
   # example left set.
