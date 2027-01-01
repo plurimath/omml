@@ -5,6 +5,7 @@ module Omml
     autoload :BaseError, "omml/errors/base_error"
     autoload :InvalidXmlError, "omml/errors/invalid_xml_error"
     autoload :MissingContextError, "omml/errors/missing_context_error"
+    autoload :NativeError, "omml/errors/native_error"
     autoload :RootElementNotFoundError,
              "omml/errors/root_element_not_found_error"
     autoload :UnsupportedRootElementError,

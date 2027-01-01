@@ -1,0 +1,26 @@
+# Omml Native Extension
+#
+# The MRI tier of omml: a cdylib defining Omml::Native through
+# magnus, binding the engine's omml-rs crate directly.
+
+[package]
+name = "omml_native"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# rb-sys for Ruby C API - WITHOUT link-ruby for dynamic extension
+rb-sys = { version = "0.9.124", features = ["global-allocator"] }
+
+# magnus for Ruby bindings
+magnus = { version = "0.9" }
+
+# The engine with its magnus bindings, pinned to the engine revision the
+# gem ships; bumped with the engine's release train so platform gems stay
+# byte-reproducible.
+omml-rs = { git = "https://github.com/plurimath/omml-rs", rev = "7fe55c7ae285becf947d32f16d2793dd2447afd3", features = ["ruby"] }

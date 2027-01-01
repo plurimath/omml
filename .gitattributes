@@ -5,6 +5,7 @@
 *.parg text eol=lf
 *.txt text eol=lf
 *.rb text eol=lf
+*.rake text eol=lf
 *.xml text eol=lf
 *.gemspec text eol=lf
 Gemfile text eol=lf
