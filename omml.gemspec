@@ -36,7 +36,7 @@ Gem::Specification.new do |spec|
   # Rust extension
   spec.extensions = ["ext/omml_native/extconf.rb"]
 
-  spec.add_dependency "lutaml", "~> 0.12.53"
+  spec.add_dependency "lutaml", "~> 0.12"
   spec.add_dependency "moxml", "~> 0.7"
   # Required for the Rust extension
   spec.add_dependency "rb_sys", "~> 0.9.39"
