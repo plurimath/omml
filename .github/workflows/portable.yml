@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ruby: ["3.3", "4.0"]
+        ruby: ["3.3", "4.1"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -35,7 +35,7 @@ jobs:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
       - name: Require the declared candidate API
-        run: bundle exec ruby -rlutaml/model/lml -e 'raise "missing candidate registry" unless Lutaml::Model::Lml::ValueDeclarations::VERSION == 1'
+        run: bundle exec ruby -e 'require "lutaml/model/lml"; raise "missing candidate registry" unless Lutaml::Model::Lml::ValueDeclarations::VERSION == 1'
       - name: Replay native scalar and namespace behavior across adapters
         run: bundle exec rspec spec/omml/portable_spec.rb
       - name: Reproduce the owned declaration artifact
@@ -44,4 +44,4 @@ jobs:
           cmp model/portable/enum-subset-v1.json .build/portable/enum-subset-v1.json
           cmp model/portable/scalar-subset-v1.json .build/portable/scalar-subset-v1.json
           cmp model/portable/runtime-graph-v1.json .build/portable/runtime-graph-v1.json
-          bundle exec ruby -Ilib -romml -e 'raise "wrong model count" unless Omml::Portable.model_declarations.fetch("models").length == 1'
+          bundle exec ruby -Ilib -e 'require "omml"; raise "wrong model count" unless Omml::Portable.model_declarations.fetch("models").length == 1'
