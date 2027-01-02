@@ -14,7 +14,7 @@ defaults:
 env:
   BUNDLE_GEMFILE: .ci/Gemfile.portable
   LUTAML_MODEL_SOURCE: .build/lutaml
-  LUTAML_MODEL_COMMIT: 92eff14b97ec90b9296541917167bc75123caeaf
+  LUTAML_MODEL_COMMIT: fa5ba0284acdc393861a69a9ab7aa798a5dc1f8c
 
 jobs:
   enum-declarations:
@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: lutaml/lutaml
-          ref: 92eff14b97ec90b9296541917167bc75123caeaf
+          ref: fa5ba0284acdc393861a69a9ab7aa798a5dc1f8c
           path: .build/lutaml
       - uses: ruby/setup-ruby@v1
         with:

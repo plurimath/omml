@@ -37,8 +37,7 @@ Gem::Specification.new do |spec|
   spec.extensions = ["ext/omml_native/extconf.rb"]
 
   spec.add_dependency "lutaml", "~> 0.12.53"
-  # Owner call to forward-pin the 0.6 series.
-  spec.add_dependency "moxml", "~> 0.6.1"
+  spec.add_dependency "moxml", "~> 0.7"
   # Required for the Rust extension
   spec.add_dependency "rb_sys", "~> 0.9.39"
 
